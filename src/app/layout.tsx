@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Header } from "@/components/Header";
-import { Providers } from "@/components/Providers";
+import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Care Connect",
-  description: "Short-term respite care stays for family caregivers",
+  description: "Find care facilities near you (demo)",
 };
 
 export default function RootLayout({
@@ -27,10 +26,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans`}>
-        <Providers>
-          <Header />
-          {children}
-        </Providers>
+        <SiteHeader />
+        {children}
       </body>
     </html>
   );
